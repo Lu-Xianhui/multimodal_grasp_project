@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="004_sugar_box">
+  <link name="base_link">
+    <inertial><origin rpy="0 0 0" xyz="0 0 0"/><mass value="0.2"/><inertia ixx="0.0006" ixy="0" ixz="0" iyy="0.0006" iyz="0" izz="0.0006"/></inertial>
+    <visual><origin rpy="0 0 0" xyz="0 0 0"/><geometry><box size="0.07 0.07 0.07"/></geometry><material name="white"><color rgba="0.95 0.95 0.9 1"/></material></visual>
+    <collision><origin rpy="0 0 0" xyz="0 0 0"/><geometry><box size="0.07 0.07 0.07"/></geometry></collision>
+  </link>
+</robot>

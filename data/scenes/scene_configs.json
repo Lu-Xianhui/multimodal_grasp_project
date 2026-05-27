@@ -1,0 +1,2780 @@
+[
+  {
+    "scene_id": 0,
+    "objects": [
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.398,
+          -0.144,
+          0.66
+        ],
+        "orientation": [
+          0.048,
+          0.009,
+          0.018,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.313,
+          -0.163,
+          0.673
+        ],
+        "orientation": [
+          0.02,
+          0.012,
+          0.043,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 0: 2 objects on table"
+  },
+  {
+    "scene_id": 1,
+    "objects": [
+      {
+        "name": "025_mug",
+        "position": [
+          0.579,
+          -0.064,
+          0.666
+        ],
+        "orientation": [
+          0.091,
+          -0.033,
+          -0.081,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.339,
+          0.139,
+          0.71
+        ],
+        "orientation": [
+          0.061,
+          0.046,
+          0.007,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.689,
+          -0.049,
+          0.705
+        ],
+        "orientation": [
+          0.066,
+          0.024,
+          0.072,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.531,
+          0.082,
+          0.655
+        ],
+        "orientation": [
+          -0.054,
+          -0.042,
+          -0.084,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.393,
+          -0.16,
+          0.678
+        ],
+        "orientation": [
+          0.027,
+          -0.027,
+          -0.026,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 1: 5 objects on table"
+  },
+  {
+    "scene_id": 2,
+    "objects": [
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.514,
+          -0.102,
+          0.696
+        ],
+        "orientation": [
+          -0.046,
+          0.085,
+          0.038,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.388,
+          -0.07,
+          0.727
+        ],
+        "orientation": [
+          -0.089,
+          0.064,
+          0.061,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.46,
+          -0.174,
+          0.741
+        ],
+        "orientation": [
+          0.013,
+          0.044,
+          -0.057,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 2: 3 objects on table"
+  },
+  {
+    "scene_id": 3,
+    "objects": [
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.399,
+          0.025,
+          0.676
+        ],
+        "orientation": [
+          0.017,
+          0.08,
+          -0.02,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.388,
+          0.199,
+          0.701
+        ],
+        "orientation": [
+          -0.082,
+          -0.091,
+          -0.078,
+          1.0
+        ]
+      },
+      {
+        "name": "011_banana",
+        "position": [
+          0.551,
+          0.117,
+          0.692
+        ],
+        "orientation": [
+          -0.087,
+          -0.024,
+          0.099,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.512,
+          0.188,
+          0.736
+        ],
+        "orientation": [
+          -0.098,
+          0.044,
+          0.036,
+          1.0
+        ]
+      },
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.515,
+          -0.093,
+          0.714
+        ],
+        "orientation": [
+          -0.078,
+          -0.013,
+          -0.009,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 3: 5 objects on table"
+  },
+  {
+    "scene_id": 4,
+    "objects": [
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.648,
+          -0.081,
+          0.714
+        ],
+        "orientation": [
+          0.022,
+          -0.069,
+          0.053,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.516,
+          0.111,
+          0.703
+        ],
+        "orientation": [
+          -0.1,
+          -0.035,
+          -0.096,
+          1.0
+        ]
+      },
+      {
+        "name": "079_tuning_fork",
+        "position": [
+          0.672,
+          0.151,
+          0.733
+        ],
+        "orientation": [
+          -0.038,
+          -0.088,
+          0.076,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.679,
+          -0.166,
+          0.699
+        ],
+        "orientation": [
+          -0.086,
+          0.052,
+          0.053,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 4: 4 objects on table"
+  },
+  {
+    "scene_id": 5,
+    "objects": [
+      {
+        "name": "065_cups",
+        "position": [
+          0.406,
+          0.149,
+          0.692
+        ],
+        "orientation": [
+          -0.058,
+          0.008,
+          0.046,
+          1.0
+        ]
+      },
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.38,
+          -0.075,
+          0.75
+        ],
+        "orientation": [
+          0.03,
+          -0.012,
+          0.004,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.348,
+          -0.11,
+          0.684
+        ],
+        "orientation": [
+          0.018,
+          -0.054,
+          -0.056,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 5: 3 objects on table"
+  },
+  {
+    "scene_id": 6,
+    "objects": [
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.327,
+          -0.187,
+          0.683
+        ],
+        "orientation": [
+          0.003,
+          -0.044,
+          -0.003,
+          1.0
+        ]
+      },
+      {
+        "name": "025_mug",
+        "position": [
+          0.516,
+          0.089,
+          0.738
+        ],
+        "orientation": [
+          0.015,
+          -0.051,
+          -0.005,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 6: 2 objects on table"
+  },
+  {
+    "scene_id": 7,
+    "objects": [
+      {
+        "name": "024_bowl",
+        "position": [
+          0.469,
+          -0.013,
+          0.723
+        ],
+        "orientation": [
+          0.035,
+          0.097,
+          -0.08,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.461,
+          -0.064,
+          0.736
+        ],
+        "orientation": [
+          -0.05,
+          -0.062,
+          -0.01,
+          1.0
+        ]
+      },
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.469,
+          -0.089,
+          0.675
+        ],
+        "orientation": [
+          0.085,
+          -0.011,
+          0.072,
+          1.0
+        ]
+      },
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.52,
+          -0.18,
+          0.75
+        ],
+        "orientation": [
+          0.067,
+          0.094,
+          0.085,
+          1.0
+        ]
+      },
+      {
+        "name": "040_large_marker",
+        "position": [
+          0.639,
+          -0.133,
+          0.699
+        ],
+        "orientation": [
+          -0.057,
+          -0.02,
+          -0.088,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 7: 5 objects on table"
+  },
+  {
+    "scene_id": 8,
+    "objects": [
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.469,
+          0.183,
+          0.75
+        ],
+        "orientation": [
+          0.011,
+          0.044,
+          -0.069,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.419,
+          0.187,
+          0.708
+        ],
+        "orientation": [
+          0.008,
+          0.05,
+          -0.089,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.534,
+          0.001,
+          0.735
+        ],
+        "orientation": [
+          -0.069,
+          0.092,
+          -0.084,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.374,
+          0.038,
+          0.718
+        ],
+        "orientation": [
+          -0.053,
+          -0.076,
+          0.078,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.398,
+          0.038,
+          0.712
+        ],
+        "orientation": [
+          -0.016,
+          0.017,
+          0.005,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 8: 5 objects on table"
+  },
+  {
+    "scene_id": 9,
+    "objects": [
+      {
+        "name": "024_bowl",
+        "position": [
+          0.458,
+          0.069,
+          0.68
+        ],
+        "orientation": [
+          -0.037,
+          0.05,
+          -0.085,
+          1.0
+        ]
+      },
+      {
+        "name": "037_scissors",
+        "position": [
+          0.483,
+          0.199,
+          0.75
+        ],
+        "orientation": [
+          -0.085,
+          -0.057,
+          -0.047,
+          1.0
+        ]
+      },
+      {
+        "name": "025_mug",
+        "position": [
+          0.673,
+          0.152,
+          0.738
+        ],
+        "orientation": [
+          -0.026,
+          -0.068,
+          0.067,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.581,
+          0.045,
+          0.749
+        ],
+        "orientation": [
+          0.031,
+          -0.098,
+          0.063,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 9: 4 objects on table"
+  },
+  {
+    "scene_id": 10,
+    "objects": [
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.656,
+          0.097,
+          0.666
+        ],
+        "orientation": [
+          -0.044,
+          -0.058,
+          -0.031,
+          1.0
+        ]
+      },
+      {
+        "name": "011_banana",
+        "position": [
+          0.575,
+          0.141,
+          0.701
+        ],
+        "orientation": [
+          -0.05,
+          0.082,
+          -0.09,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.554,
+          0.132,
+          0.654
+        ],
+        "orientation": [
+          -0.033,
+          -0.074,
+          0.096,
+          1.0
+        ]
+      },
+      {
+        "name": "079_tuning_fork",
+        "position": [
+          0.365,
+          -0.023,
+          0.721
+        ],
+        "orientation": [
+          0.012,
+          -0.078,
+          0.089,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 10: 4 objects on table"
+  },
+  {
+    "scene_id": 11,
+    "objects": [
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.533,
+          -0.141,
+          0.663
+        ],
+        "orientation": [
+          -0.038,
+          0.08,
+          0.059,
+          1.0
+        ]
+      },
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.644,
+          0.16,
+          0.671
+        ],
+        "orientation": [
+          -0.05,
+          -0.079,
+          0.056,
+          1.0
+        ]
+      },
+      {
+        "name": "040_large_marker",
+        "position": [
+          0.654,
+          -0.037,
+          0.712
+        ],
+        "orientation": [
+          -0.069,
+          0.086,
+          0.073,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 11: 3 objects on table"
+  },
+  {
+    "scene_id": 12,
+    "objects": [
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.595,
+          -0.067,
+          0.743
+        ],
+        "orientation": [
+          0.06,
+          0.073,
+          0.062,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.407,
+          0.115,
+          0.661
+        ],
+        "orientation": [
+          0.074,
+          0.072,
+          -0.056,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.627,
+          -0.016,
+          0.681
+        ],
+        "orientation": [
+          0.059,
+          -0.054,
+          -0.095,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 12: 3 objects on table"
+  },
+  {
+    "scene_id": 13,
+    "objects": [
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.646,
+          0.187,
+          0.678
+        ],
+        "orientation": [
+          0.028,
+          -0.02,
+          0.096,
+          1.0
+        ]
+      },
+      {
+        "name": "037_scissors",
+        "position": [
+          0.514,
+          0.176,
+          0.662
+        ],
+        "orientation": [
+          0.094,
+          -0.064,
+          0.093,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.406,
+          -0.157,
+          0.693
+        ],
+        "orientation": [
+          0.046,
+          -0.037,
+          0.021,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 13: 3 objects on table"
+  },
+  {
+    "scene_id": 14,
+    "objects": [
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.376,
+          -0.182,
+          0.694
+        ],
+        "orientation": [
+          0.004,
+          0.061,
+          0.037,
+          1.0
+        ]
+      },
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.676,
+          0.095,
+          0.67
+        ],
+        "orientation": [
+          -0.014,
+          0.09,
+          0.084,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 14: 2 objects on table"
+  },
+  {
+    "scene_id": 15,
+    "objects": [
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.567,
+          -0.07,
+          0.72
+        ],
+        "orientation": [
+          0.011,
+          -0.062,
+          0.033,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.452,
+          0.099,
+          0.667
+        ],
+        "orientation": [
+          0.014,
+          -0.019,
+          0.067,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.422,
+          -0.116,
+          0.729
+        ],
+        "orientation": [
+          0.021,
+          -0.036,
+          -0.012,
+          1.0
+        ]
+      },
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.57,
+          0.004,
+          0.729
+        ],
+        "orientation": [
+          0.092,
+          0.047,
+          0.032,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 15: 4 objects on table"
+  },
+  {
+    "scene_id": 16,
+    "objects": [
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.569,
+          -0.11,
+          0.67
+        ],
+        "orientation": [
+          -0.095,
+          -0.051,
+          -0.005,
+          1.0
+        ]
+      },
+      {
+        "name": "037_scissors",
+        "position": [
+          0.64,
+          -0.171,
+          0.691
+        ],
+        "orientation": [
+          0.026,
+          -0.061,
+          0.039,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.498,
+          -0.102,
+          0.716
+        ],
+        "orientation": [
+          -0.099,
+          0.05,
+          0.054,
+          1.0
+        ]
+      },
+      {
+        "name": "025_mug",
+        "position": [
+          0.343,
+          -0.03,
+          0.668
+        ],
+        "orientation": [
+          0.092,
+          0.004,
+          -0.09,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 16: 4 objects on table"
+  },
+  {
+    "scene_id": 17,
+    "objects": [
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.621,
+          0.067,
+          0.749
+        ],
+        "orientation": [
+          0.019,
+          0.09,
+          0.078,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.545,
+          0.088,
+          0.7
+        ],
+        "orientation": [
+          0.066,
+          0.01,
+          0.079,
+          1.0
+        ]
+      },
+      {
+        "name": "011_banana",
+        "position": [
+          0.597,
+          -0.01,
+          0.676
+        ],
+        "orientation": [
+          -0.051,
+          0.028,
+          0.053,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 17: 3 objects on table"
+  },
+  {
+    "scene_id": 18,
+    "objects": [
+      {
+        "name": "025_mug",
+        "position": [
+          0.394,
+          -0.066,
+          0.739
+        ],
+        "orientation": [
+          -0.084,
+          -0.07,
+          -0.023,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.361,
+          -0.114,
+          0.691
+        ],
+        "orientation": [
+          -0.034,
+          -0.007,
+          -0.088,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.633,
+          -0.044,
+          0.727
+        ],
+        "orientation": [
+          0.089,
+          -0.096,
+          0.076,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.53,
+          -0.009,
+          0.744
+        ],
+        "orientation": [
+          -0.04,
+          -0.022,
+          0.078,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.634,
+          0.015,
+          0.723
+        ],
+        "orientation": [
+          0.06,
+          0.08,
+          -0.002,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 18: 5 objects on table"
+  },
+  {
+    "scene_id": 19,
+    "objects": [
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.434,
+          0.072,
+          0.69
+        ],
+        "orientation": [
+          -0.067,
+          -0.007,
+          -0.074,
+          1.0
+        ]
+      },
+      {
+        "name": "065_cups",
+        "position": [
+          0.549,
+          -0.189,
+          0.689
+        ],
+        "orientation": [
+          0.013,
+          -0.095,
+          0.029,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.354,
+          -0.015,
+          0.655
+        ],
+        "orientation": [
+          -0.024,
+          -0.058,
+          -0.035,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.604,
+          -0.048,
+          0.725
+        ],
+        "orientation": [
+          0.066,
+          -0.05,
+          -0.084,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 19: 4 objects on table"
+  },
+  {
+    "scene_id": 20,
+    "objects": [
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.7,
+          -0.06,
+          0.715
+        ],
+        "orientation": [
+          0.056,
+          0.03,
+          0.051,
+          1.0
+        ]
+      },
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.68,
+          -0.12,
+          0.652
+        ],
+        "orientation": [
+          -0.07,
+          -0.075,
+          0.034,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 20: 2 objects on table"
+  },
+  {
+    "scene_id": 21,
+    "objects": [
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.367,
+          0.043,
+          0.725
+        ],
+        "orientation": [
+          -0.077,
+          0.064,
+          0.093,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.343,
+          -0.19,
+          0.681
+        ],
+        "orientation": [
+          0.035,
+          0.092,
+          -0.021,
+          1.0
+        ]
+      },
+      {
+        "name": "040_large_marker",
+        "position": [
+          0.586,
+          -0.17,
+          0.719
+        ],
+        "orientation": [
+          0.025,
+          -0.08,
+          0.054,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 21: 3 objects on table"
+  },
+  {
+    "scene_id": 22,
+    "objects": [
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.439,
+          -0.029,
+          0.687
+        ],
+        "orientation": [
+          0.001,
+          -0.032,
+          0.07,
+          1.0
+        ]
+      },
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.629,
+          -0.158,
+          0.746
+        ],
+        "orientation": [
+          0.027,
+          0.066,
+          0.041,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 22: 2 objects on table"
+  },
+  {
+    "scene_id": 23,
+    "objects": [
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.474,
+          0.092,
+          0.677
+        ],
+        "orientation": [
+          0.07,
+          0.066,
+          -0.083,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.653,
+          -0.102,
+          0.696
+        ],
+        "orientation": [
+          0.022,
+          -0.024,
+          -0.094,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.64,
+          -0.127,
+          0.671
+        ],
+        "orientation": [
+          0.06,
+          -0.032,
+          0.076,
+          1.0
+        ]
+      },
+      {
+        "name": "065_cups",
+        "position": [
+          0.58,
+          -0.089,
+          0.651
+        ],
+        "orientation": [
+          0.09,
+          -0.083,
+          0.044,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.495,
+          0.103,
+          0.719
+        ],
+        "orientation": [
+          0.029,
+          -0.002,
+          0.059,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 23: 5 objects on table"
+  },
+  {
+    "scene_id": 24,
+    "objects": [
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.462,
+          -0.103,
+          0.716
+        ],
+        "orientation": [
+          -0.026,
+          0.011,
+          -0.031,
+          1.0
+        ]
+      },
+      {
+        "name": "025_mug",
+        "position": [
+          0.699,
+          0.02,
+          0.685
+        ],
+        "orientation": [
+          -0.009,
+          -0.039,
+          -0.054,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 24: 2 objects on table"
+  },
+  {
+    "scene_id": 25,
+    "objects": [
+      {
+        "name": "037_scissors",
+        "position": [
+          0.68,
+          0.076,
+          0.669
+        ],
+        "orientation": [
+          0.048,
+          -0.045,
+          0.018,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.604,
+          0.039,
+          0.748
+        ],
+        "orientation": [
+          0.067,
+          -0.041,
+          -0.028,
+          1.0
+        ]
+      },
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.421,
+          0.083,
+          0.663
+        ],
+        "orientation": [
+          -0.091,
+          -0.089,
+          -0.042,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 25: 3 objects on table"
+  },
+  {
+    "scene_id": 26,
+    "objects": [
+      {
+        "name": "065_cups",
+        "position": [
+          0.53,
+          -0.012,
+          0.694
+        ],
+        "orientation": [
+          -0.063,
+          -0.09,
+          0.088,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.491,
+          0.129,
+          0.69
+        ],
+        "orientation": [
+          -0.085,
+          0.026,
+          -0.089,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.36,
+          0.025,
+          0.68
+        ],
+        "orientation": [
+          0.099,
+          -0.076,
+          0.053,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 26: 3 objects on table"
+  },
+  {
+    "scene_id": 27,
+    "objects": [
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.663,
+          -0.081,
+          0.709
+        ],
+        "orientation": [
+          -0.014,
+          0.014,
+          -0.088,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.684,
+          -0.16,
+          0.726
+        ],
+        "orientation": [
+          0.025,
+          -0.047,
+          -0.084,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.396,
+          0.021,
+          0.666
+        ],
+        "orientation": [
+          -0.018,
+          0.038,
+          -0.006,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 27: 3 objects on table"
+  },
+  {
+    "scene_id": 28,
+    "objects": [
+      {
+        "name": "025_mug",
+        "position": [
+          0.583,
+          0.081,
+          0.695
+        ],
+        "orientation": [
+          0.037,
+          0.085,
+          0.058,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.55,
+          0.064,
+          0.743
+        ],
+        "orientation": [
+          -0.015,
+          0.009,
+          0.03,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 28: 2 objects on table"
+  },
+  {
+    "scene_id": 29,
+    "objects": [
+      {
+        "name": "011_banana",
+        "position": [
+          0.617,
+          0.038,
+          0.732
+        ],
+        "orientation": [
+          0.084,
+          -0.012,
+          -0.006,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.422,
+          -0.039,
+          0.677
+        ],
+        "orientation": [
+          0.008,
+          -0.012,
+          0.02,
+          1.0
+        ]
+      },
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.656,
+          0.094,
+          0.71
+        ],
+        "orientation": [
+          -0.095,
+          -0.054,
+          0.035,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.644,
+          0.035,
+          0.652
+        ],
+        "orientation": [
+          0.053,
+          0.064,
+          0.015,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 29: 4 objects on table"
+  },
+  {
+    "scene_id": 30,
+    "objects": [
+      {
+        "name": "065_cups",
+        "position": [
+          0.666,
+          -0.127,
+          0.709
+        ],
+        "orientation": [
+          0.027,
+          -0.002,
+          -0.082,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.439,
+          -0.067,
+          0.717
+        ],
+        "orientation": [
+          0.072,
+          -0.034,
+          0.039,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.415,
+          0.178,
+          0.731
+        ],
+        "orientation": [
+          0.01,
+          -0.009,
+          -0.037,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 30: 3 objects on table"
+  },
+  {
+    "scene_id": 31,
+    "objects": [
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.563,
+          0.017,
+          0.691
+        ],
+        "orientation": [
+          -0.062,
+          -0.028,
+          0.051,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.55,
+          0.104,
+          0.67
+        ],
+        "orientation": [
+          0.01,
+          0.086,
+          -0.012,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.579,
+          -0.151,
+          0.747
+        ],
+        "orientation": [
+          0.022,
+          -0.052,
+          -0.068,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.52,
+          0.021,
+          0.659
+        ],
+        "orientation": [
+          0.098,
+          0.083,
+          -0.008,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 31: 4 objects on table"
+  },
+  {
+    "scene_id": 32,
+    "objects": [
+      {
+        "name": "011_banana",
+        "position": [
+          0.673,
+          -0.083,
+          0.721
+        ],
+        "orientation": [
+          -0.017,
+          -0.004,
+          -0.006,
+          1.0
+        ]
+      },
+      {
+        "name": "065_cups",
+        "position": [
+          0.483,
+          -0.142,
+          0.669
+        ],
+        "orientation": [
+          0.02,
+          0.049,
+          -0.073,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 32: 2 objects on table"
+  },
+  {
+    "scene_id": 33,
+    "objects": [
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.436,
+          0.115,
+          0.677
+        ],
+        "orientation": [
+          -0.099,
+          0.045,
+          0.067,
+          1.0
+        ]
+      },
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.532,
+          0.064,
+          0.737
+        ],
+        "orientation": [
+          -0.011,
+          -0.003,
+          -0.034,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 33: 2 objects on table"
+  },
+  {
+    "scene_id": 34,
+    "objects": [
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.393,
+          0.11,
+          0.654
+        ],
+        "orientation": [
+          0.049,
+          0.041,
+          0.062,
+          1.0
+        ]
+      },
+      {
+        "name": "037_scissors",
+        "position": [
+          0.454,
+          0.065,
+          0.732
+        ],
+        "orientation": [
+          0.096,
+          -0.001,
+          -0.093,
+          1.0
+        ]
+      },
+      {
+        "name": "024_bowl",
+        "position": [
+          0.501,
+          0.036,
+          0.737
+        ],
+        "orientation": [
+          0.075,
+          -0.012,
+          0.005,
+          1.0
+        ]
+      },
+      {
+        "name": "025_mug",
+        "position": [
+          0.483,
+          0.089,
+          0.691
+        ],
+        "orientation": [
+          0.031,
+          -0.069,
+          -0.006,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.688,
+          -0.065,
+          0.719
+        ],
+        "orientation": [
+          0.03,
+          0.07,
+          0.07,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 34: 5 objects on table"
+  },
+  {
+    "scene_id": 35,
+    "objects": [
+      {
+        "name": "037_scissors",
+        "position": [
+          0.394,
+          0.074,
+          0.679
+        ],
+        "orientation": [
+          -0.055,
+          -0.082,
+          0.096,
+          1.0
+        ]
+      },
+      {
+        "name": "065_cups",
+        "position": [
+          0.604,
+          0.082,
+          0.66
+        ],
+        "orientation": [
+          -0.067,
+          -0.04,
+          -0.094,
+          1.0
+        ]
+      },
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.43,
+          -0.178,
+          0.686
+        ],
+        "orientation": [
+          -0.014,
+          -0.051,
+          -0.018,
+          1.0
+        ]
+      },
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.573,
+          -0.128,
+          0.668
+        ],
+        "orientation": [
+          0.022,
+          -0.023,
+          0.037,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.499,
+          0.033,
+          0.673
+        ],
+        "orientation": [
+          0.028,
+          -0.008,
+          0.033,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 35: 5 objects on table"
+  },
+  {
+    "scene_id": 36,
+    "objects": [
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.678,
+          0.195,
+          0.68
+        ],
+        "orientation": [
+          0.092,
+          0.038,
+          -0.009,
+          1.0
+        ]
+      },
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.421,
+          0.2,
+          0.735
+        ],
+        "orientation": [
+          -0.079,
+          -0.024,
+          -0.028,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.418,
+          0.08,
+          0.652
+        ],
+        "orientation": [
+          0.066,
+          -0.021,
+          -0.098,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.646,
+          0.111,
+          0.747
+        ],
+        "orientation": [
+          0.082,
+          0.049,
+          0.067,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.661,
+          0.11,
+          0.673
+        ],
+        "orientation": [
+          0.06,
+          -0.056,
+          -0.062,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 36: 5 objects on table"
+  },
+  {
+    "scene_id": 37,
+    "objects": [
+      {
+        "name": "011_banana",
+        "position": [
+          0.615,
+          -0.187,
+          0.686
+        ],
+        "orientation": [
+          -0.074,
+          0.082,
+          -0.035,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.466,
+          -0.12,
+          0.729
+        ],
+        "orientation": [
+          0.075,
+          -0.027,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "006_mustard_bottle",
+        "position": [
+          0.409,
+          -0.134,
+          0.741
+        ],
+        "orientation": [
+          0.089,
+          0.093,
+          -0.041,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.648,
+          0.122,
+          0.697
+        ],
+        "orientation": [
+          -0.085,
+          0.051,
+          -0.055,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 37: 4 objects on table"
+  },
+  {
+    "scene_id": 38,
+    "objects": [
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.406,
+          -0.151,
+          0.687
+        ],
+        "orientation": [
+          0.05,
+          -0.048,
+          -0.024,
+          1.0
+        ]
+      },
+      {
+        "name": "040_large_marker",
+        "position": [
+          0.555,
+          -0.051,
+          0.717
+        ],
+        "orientation": [
+          -0.006,
+          0.024,
+          0.089,
+          1.0
+        ]
+      },
+      {
+        "name": "007_tuna_fish_can",
+        "position": [
+          0.431,
+          0.044,
+          0.715
+        ],
+        "orientation": [
+          0.027,
+          -0.007,
+          0.04,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.56,
+          -0.153,
+          0.655
+        ],
+        "orientation": [
+          -0.093,
+          0.099,
+          -0.077,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.394,
+          0.015,
+          0.689
+        ],
+        "orientation": [
+          -0.026,
+          0.09,
+          0.039,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 38: 5 objects on table"
+  },
+  {
+    "scene_id": 39,
+    "objects": [
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.546,
+          0.176,
+          0.678
+        ],
+        "orientation": [
+          0.038,
+          -0.057,
+          -0.011,
+          1.0
+        ]
+      },
+      {
+        "name": "011_banana",
+        "position": [
+          0.394,
+          -0.055,
+          0.748
+        ],
+        "orientation": [
+          -0.027,
+          0.08,
+          0.029,
+          1.0
+        ]
+      },
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.324,
+          -0.09,
+          0.747
+        ],
+        "orientation": [
+          0.09,
+          0.065,
+          -0.082,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.385,
+          0.056,
+          0.747
+        ],
+        "orientation": [
+          -0.09,
+          -0.033,
+          0.098,
+          1.0
+        ]
+      },
+      {
+        "name": "065_cups",
+        "position": [
+          0.615,
+          -0.118,
+          0.733
+        ],
+        "orientation": [
+          0.011,
+          0.017,
+          0.063,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 39: 5 objects on table"
+  },
+  {
+    "scene_id": 40,
+    "objects": [
+      {
+        "name": "037_scissors",
+        "position": [
+          0.411,
+          0.194,
+          0.749
+        ],
+        "orientation": [
+          0.008,
+          0.06,
+          -0.078,
+          1.0
+        ]
+      },
+      {
+        "name": "011_banana",
+        "position": [
+          0.647,
+          -0.147,
+          0.686
+        ],
+        "orientation": [
+          0.058,
+          0.018,
+          -0.097,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.406,
+          -0.149,
+          0.692
+        ],
+        "orientation": [
+          -0.077,
+          -0.087,
+          -0.01,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 40: 3 objects on table"
+  },
+  {
+    "scene_id": 41,
+    "objects": [
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.502,
+          0.178,
+          0.654
+        ],
+        "orientation": [
+          0.057,
+          0.073,
+          0.004,
+          1.0
+        ]
+      },
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.483,
+          0.186,
+          0.656
+        ],
+        "orientation": [
+          -0.004,
+          -0.02,
+          0.037,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.496,
+          0.164,
+          0.657
+        ],
+        "orientation": [
+          -0.084,
+          0.022,
+          -0.087,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.41,
+          0.053,
+          0.705
+        ],
+        "orientation": [
+          -0.035,
+          0.099,
+          0.006,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 41: 4 objects on table"
+  },
+  {
+    "scene_id": 42,
+    "objects": [
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.472,
+          0.155,
+          0.691
+        ],
+        "orientation": [
+          0.065,
+          -0.02,
+          0.046,
+          1.0
+        ]
+      },
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.425,
+          -0.075,
+          0.675
+        ],
+        "orientation": [
+          0.091,
+          0.037,
+          -0.005,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.336,
+          -0.166,
+          0.693
+        ],
+        "orientation": [
+          0.049,
+          -0.025,
+          -0.074,
+          1.0
+        ]
+      },
+      {
+        "name": "072_toy_airplane",
+        "position": [
+          0.324,
+          0.183,
+          0.706
+        ],
+        "orientation": [
+          0.034,
+          -0.018,
+          0.075,
+          1.0
+        ]
+      },
+      {
+        "name": "024_bowl",
+        "position": [
+          0.676,
+          -0.031,
+          0.742
+        ],
+        "orientation": [
+          -0.09,
+          -0.042,
+          -0.038,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 42: 5 objects on table"
+  },
+  {
+    "scene_id": 43,
+    "objects": [
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.385,
+          0.063,
+          0.672
+        ],
+        "orientation": [
+          -0.078,
+          0.069,
+          -0.026,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.605,
+          0.03,
+          0.731
+        ],
+        "orientation": [
+          0.069,
+          0.095,
+          0.064,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 43: 2 objects on table"
+  },
+  {
+    "scene_id": 44,
+    "objects": [
+      {
+        "name": "079_tuning_fork",
+        "position": [
+          0.312,
+          -0.091,
+          0.726
+        ],
+        "orientation": [
+          0.084,
+          -0.03,
+          -0.064,
+          1.0
+        ]
+      },
+      {
+        "name": "035_power_drill",
+        "position": [
+          0.357,
+          0.063,
+          0.657
+        ],
+        "orientation": [
+          0.048,
+          0.094,
+          -0.082,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 44: 2 objects on table"
+  },
+  {
+    "scene_id": 45,
+    "objects": [
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.436,
+          -0.052,
+          0.722
+        ],
+        "orientation": [
+          0.055,
+          0.014,
+          -0.083,
+          1.0
+        ]
+      },
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.321,
+          -0.137,
+          0.712
+        ],
+        "orientation": [
+          0.035,
+          -0.046,
+          0.032,
+          1.0
+        ]
+      },
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.494,
+          -0.023,
+          0.677
+        ],
+        "orientation": [
+          0.051,
+          -0.077,
+          -0.014,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 45: 3 objects on table"
+  },
+  {
+    "scene_id": 46,
+    "objects": [
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.318,
+          -0.042,
+          0.71
+        ],
+        "orientation": [
+          -0.098,
+          -0.04,
+          -0.058,
+          1.0
+        ]
+      },
+      {
+        "name": "065_cups",
+        "position": [
+          0.355,
+          -0.098,
+          0.683
+        ],
+        "orientation": [
+          -0.098,
+          0.049,
+          -0.065,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.452,
+          0.081,
+          0.7
+        ],
+        "orientation": [
+          0.067,
+          0.061,
+          -0.086,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.645,
+          -0.183,
+          0.652
+        ],
+        "orientation": [
+          0.084,
+          0.072,
+          0.015,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 46: 4 objects on table"
+  },
+  {
+    "scene_id": 47,
+    "objects": [
+      {
+        "name": "052_extra_large_clamp",
+        "position": [
+          0.686,
+          -0.131,
+          0.745
+        ],
+        "orientation": [
+          -0.008,
+          0.038,
+          -0.028,
+          1.0
+        ]
+      },
+      {
+        "name": "036_wood_block",
+        "position": [
+          0.475,
+          -0.158,
+          0.694
+        ],
+        "orientation": [
+          -0.02,
+          -0.084,
+          0.074,
+          1.0
+        ]
+      },
+      {
+        "name": "010_potted_meat_can",
+        "position": [
+          0.598,
+          -0.111,
+          0.728
+        ],
+        "orientation": [
+          -0.085,
+          0.027,
+          0.006,
+          1.0
+        ]
+      },
+      {
+        "name": "051_large_clamp",
+        "position": [
+          0.378,
+          0.11,
+          0.685
+        ],
+        "orientation": [
+          0.092,
+          0.029,
+          -0.07,
+          1.0
+        ]
+      },
+      {
+        "name": "003_cracker_box",
+        "position": [
+          0.341,
+          -0.098,
+          0.667
+        ],
+        "orientation": [
+          -0.069,
+          0.052,
+          -0.085,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 47: 5 objects on table"
+  },
+  {
+    "scene_id": 48,
+    "objects": [
+      {
+        "name": "061_foam_brick",
+        "position": [
+          0.36,
+          -0.173,
+          0.694
+        ],
+        "orientation": [
+          -0.039,
+          -0.045,
+          -0.089,
+          1.0
+        ]
+      },
+      {
+        "name": "077_rubber_duck",
+        "position": [
+          0.503,
+          -0.076,
+          0.695
+        ],
+        "orientation": [
+          -0.089,
+          0.066,
+          -0.085,
+          1.0
+        ]
+      },
+      {
+        "name": "079_tuning_fork",
+        "position": [
+          0.646,
+          0.142,
+          0.712
+        ],
+        "orientation": [
+          0.001,
+          -0.007,
+          0.011,
+          1.0
+        ]
+      },
+      {
+        "name": "037_scissors",
+        "position": [
+          0.617,
+          0.158,
+          0.695
+        ],
+        "orientation": [
+          0.062,
+          0.03,
+          -0.036,
+          1.0
+        ]
+      },
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.49,
+          -0.14,
+          0.656
+        ],
+        "orientation": [
+          -0.079,
+          0.08,
+          -0.031,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 48: 5 objects on table"
+  },
+  {
+    "scene_id": 49,
+    "objects": [
+      {
+        "name": "070_cola_can",
+        "position": [
+          0.316,
+          0.083,
+          0.749
+        ],
+        "orientation": [
+          0.005,
+          0.022,
+          -0.027,
+          1.0
+        ]
+      },
+      {
+        "name": "021_bleach_cleanser",
+        "position": [
+          0.667,
+          -0.045,
+          0.727
+        ],
+        "orientation": [
+          0.036,
+          -0.09,
+          0.026,
+          1.0
+        ]
+      }
+    ],
+    "description": "Scene 49: 2 objects on table"
+  }
+]

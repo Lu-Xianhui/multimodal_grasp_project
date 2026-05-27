@@ -1,0 +1,302 @@
+[
+  {
+    "instruction": "pick up the 003 cracker box by the top face",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 003 cracker box at the top face",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 003 cracker box from the top face",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 003 cracker box by the side",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 003 cracker box at the side",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 003 cracker box from the side",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 003 cracker box by the bottom edge",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 003 cracker box at the bottom edge",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 003 cracker box from the bottom edge",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "wrap around the 003 cracker box",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully wrap around the 003 cracker box",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pinch the 003 cracker box",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully pinch the 003 cracker box",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "move the 003 cracker box to the left",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "hand me the 003 cracker box",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 003 cracker box and lift it up",
+    "target_object": "003_cracker_box",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 035 power drill by the handle",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 035 power drill at the handle",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 035 power drill from the handle",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 035 power drill by the trigger",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 035 power drill at the trigger",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 035 power drill from the trigger",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 035 power drill by the chuck",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 035 power drill at the chuck",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 035 power drill from the chuck",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "wrap around the 035 power drill",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully wrap around the 035 power drill",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pinch the 035 power drill",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully pinch the 035 power drill",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "move the 035 power drill to the left",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "hand me the 035 power drill",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 035 power drill and lift it up",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 025 mug by the handle",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 025 mug at the handle",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 025 mug from the handle",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 025 mug by the rim",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 025 mug at the rim",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 025 mug from the rim",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 025 mug by the body",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 025 mug at the body",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 025 mug from the body",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pinch through handle the 025 mug",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully pinch through handle the 025 mug",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "wrap around the 025 mug",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully wrap around the 025 mug",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "move the 025 mug to the left",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "hand me the 025 mug",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 025 mug and lift it up",
+    "target_object": "025_mug",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 061 foam brick by the body",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 061 foam brick at the body",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 061 foam brick from the body",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 061 foam brick",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "carefully pick up the 061 foam brick",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "move the 061 foam brick to the left",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "hand me the 061 foam brick",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 061 foam brick and lift it up",
+    "target_object": "061_foam_brick",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 035 power drill by the handle",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "grasp the 035 power drill at the handle",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "lift the 035 power drill from the handle",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  },
+  {
+    "instruction": "pick up the 035 power drill by the trigger",
+    "target_object": "035_power_drill",
+    "category": "grasp"
+  }
+]

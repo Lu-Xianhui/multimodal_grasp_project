@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="025_mug">
+  <link name="base_link">
+    <inertial><origin rpy="0 0 0" xyz="0 0.04 0"/><mass value="0.2"/><inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0003"/></inertial>
+    <visual><origin rpy="0 0 0" xyz="0 0.04 0"/><geometry><cylinder length="0.09" radius="0.035"/></geometry><material name="white"><color rgba="0.95 0.95 0.9 1"/></material></visual>
+    <collision><origin rpy="0 0 0" xyz="0 0.04 0"/><geometry><cylinder length="0.09" radius="0.035"/></geometry></collision>
+  </link>
+</robot>

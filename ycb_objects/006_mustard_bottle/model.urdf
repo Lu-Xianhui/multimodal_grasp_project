@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="006_mustard_bottle">
+  <link name="base_link">
+    <inertial><origin rpy="0 0 0" xyz="0 0.05 0"/><mass value="0.3"/><inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0015" iyz="0" izz="0.0003"/></inertial>
+    <visual><origin rpy="0 0 0" xyz="0 0.05 0"/><geometry><cylinder length="0.18" radius="0.03"/></geometry><material name="yellow"><color rgba="0.95 0.85 0.1 1"/></material></visual>
+    <collision><origin rpy="0 0 0" xyz="0 0.05 0"/><geometry><cylinder length="0.18" radius="0.03"/></geometry></collision>
+  </link>
+</robot>
