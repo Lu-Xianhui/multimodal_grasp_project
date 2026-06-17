@@ -1,135 +1,215 @@
-# 多模态机械臂抓取规划系统
+# 多模态抓取规划系统 — v19
 
-> **Multimodal Robotic Grasp Planning based on Affordance Grounding**
->
-> 中山大学《多模态大模型原理与应用》课程大作业
+> **Multimodal Grasp Planning with Affordance Grounding**  
+> 中山大学《多模态大模型原理与应用》2026春季 — 题目6  
+> 重点: 多模态理解与动作规划 (不要求控制真实机器人)
+
+---
 
 ## 概述
 
-基于可供性预测（Affordance Grounding）的机械臂抓取规划系统，端到端 pipeline：RGB-D + 语言指令 → 抓取动作。
+端到端多模态抓取规划流水线：输入 RGB-D 图像 + 自然语言指令，输出结构化抓取动作方案。
 
 ```
 RGB-D + "pick up the mug"
-  → YOLO26 → SAM3 → PointCloud(2048) → InternVL3.5 → GREAT → GraspGen → PyBullet
+  → YOLOv26m (物体检测)
+  → SAM3 (实例分割)
+  → PointCloud (2048点)
+  → InternVL3_5-8B (多模态文本知识)
+  → GREAT (可供性热力图)
+  → GraspGen (抓取位姿规划)
+  → plan_quality (无仿真质量评估)
 ```
 
-## 技术栈
+**v19 核心更新**: 规划评估不再依赖 PyBullet 仿真，改用热力图一致性 + 模型置信度无仿真评估。详见 [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md)。
 
-| 模块 | 模型 | 文件 |
-|------|------|------|
-| 物体检测 | YOLO26s | `perception/detection.py` |
-| 实例分割 | SAM 3 (官方后端) | `perception/segmentation.py` |
-| 点云提取 | RGB-D → 2048点 | `perception/point_cloud.py` |
-| 视觉特征 | DINOv3 (可选) | `perception/feature_extractor.py` |
-| 多模态理解 | InternVL3.5-4B | `affordance/internvl_prompt_generator.py` |
-| 可供性预测 | GREAT (CVPR 2025) | `affordance/affordance_predictor.py` |
-| 抓取规划 | GraspGen | `planning/grasp_planner.py` |
-| 仿真环境 | PyBullet (Panda/KUKA) | `simulation/sim_env.py` |
+---
 
 ## 项目结构
 
 ```
-multimodal_grasp_project/
-├── README.md              # 本文件 — 项目总览与部署指南
+├── README.md                    # 本文件
+├── EVALUATION_REPORT.md         # ★ 完整评估报告 (v19)
+├── STATUS_REPORT.md             # ★ 项目状态报告
+├── requirements.txt             # Python 依赖
+├── demo.py                      # 端到端演示入口
 │
-├── demo.py                # 单条指令端到端演示入口
-├── evaluate.py            # 批量消融实验 (A/B组对比)
-├── requirements.txt       # Python 依赖清单
+├── run_quick_planning.py        # ★ 快速规划评估 (无仿真基线)
+├── evaluate_full.py             # ★ 三合一完整评估 (感知+规划+消融)
+├── run_ycb_video_pipeline.py    # YCB-Video 管道
+├── run_hybrid_pipeline.py       # Hybrid 管道
 │
-├── perception/            # ── 感知模块 ──
-│   ├── detection.py       #   YOLO26 物体检测器
-│   ├── segmentation.py    #   SAM3 实例分割 (官方+Ultralytics双后端)
-│   ├── point_cloud.py     #   RGB-D → 点云提取与下采样
-│   └── feature_extractor.py  # DINOv3 视觉特征提取 (可选)
+├── perception/                  # ── 感知模块 ──
+│   ├── detection.py             #   YOLOv26 物体检测
+│   ├── segmentation.py          #   SAM3 实例分割 (Ultralytics/SAM3双后端)
+│   ├── point_cloud.py           #   RGB-D → 点云提取
+│   ├── dino_classifier.py       #   DINOv3 视觉分类
+│   └── vlm_classifier.py        #   VLM 分类 (InternVL)
 │
-├── affordance/            # ── 可供性预测模块 ──
-│   ├── affordance_predictor.py      # GREAT 模型封装 (template/InternVL双模式)
-│   └── internvl_prompt_generator.py # InternVL3.5 MHACoT 文本知识生成
+├── affordance/                  # ── 可供性推理模块 ──
+│   ├── affordance_predictor.py  #   GREAT 模型封装 (template/InternVL双模式)
+│   └── internvl_prompt_generator.py  # InternVL3.5 文本知识生成
 │
-├── planning/              # ── 抓取规划模块 ──
-│   └── grasp_planner.py   # GraspGen + ContactGraspNet + ZMQ Server
+├── planning/                    # ── 规划模块 ──
+│   └── grasp_planner.py         #   GraspGen 抓取规划器
 │
-├── simulation/            # ── 仿真模块 ──
-│   └── sim_env.py         # PyBullet 环境 (Panda/KUKA机械臂 + YCB物体)
+├── simulation/                  # ── 仿真模块 (可选) ──
+│   └── sim_env.py               #   PyBullet 环境 (--with_simulation 显式启用)
 │
-├── data/scenes/           # 50个场景配置 + 60条任务指令
-│   ├── scene_configs.json #   物体位置/姿态定义
-│   └── instructions.json  #   自然语言指令
+├── data_utils/                  # ── 数据与评估工具 ──
+│   ├── plan_quality.py          #   ★ 无仿真规划质量评估 (v19新增)
+│   ├── path_resolver.py         #   统一路径解析器
+│   ├── metrics.py               #   统一评估指标 (bbox/mask IoU)
+│   ├── ycb_class_matcher.py     #   COCO→YCB 类别匹配器 (6层匹配链)
+│   ├── ycb_gt_loader.py         #   YCB-Video GT 标注加载
+│   ├── heuristic_heatmap.py     #   几何启发式热力图
+│   ├── hash_cache.py            #   SHA256 内容寻址缓存
+│   ├── affordance_cache.py      #   InternVL 双层缓存
+│   └── cache_integrity.py       #   缓存完整性检查
 │
-├── ycb_objects/           # 11个YCB物体URDF模型 (真实尺寸)
-│   ├── 003_cracker_box/   #   饼干盒 (box 0.16×0.07×0.05)
-│   ├── 004_sugar_box/     #   糖盒 (box 0.07×0.07×0.07)
-│   ├── 006_mustard_bottle/#   芥末瓶 (cylinder r0.03 h0.18)
-│   ├── 009_gelatin_box/   #   明胶盒
-│   ├── 010_potted_meat_can/# 肉罐头 (cylinder)
-│   ├── 011_banana/        #   香蕉
-│   ├── 019_pitcher_base/  #   水壶底座
-│   ├── 021_bleach_cleanser/# 漂白剂瓶
-│   ├── 024_bowl/          #   碗
-│   ├── 025_mug/           #   杯子 (cylinder r0.035 h0.09)
-│   └── 035_power_drill/   #   电钻 (box 0.18×0.06×0.06)
+├── viz_results.py               #   9格可视化报告
+├── viz_pipeline_integration.py  #   GT对比可视化
+├── viz_gt_comparison.py         #   GT vs Model 对比图
+├── viz_action_annotation.py     #   动作标注可视化
+├── pipeline_logger.py           #   统一流水线日志
 │
-├── models/                # 模型权重 (由 assets.tar.gz 提供)
-│   ├── sam3.pt            #   SAM 3.0 (3.3GB)
-│   ├── GREAT.pt           #   GREAT (1.3GB)
-│   ├── sam2_b.pt          #   SAM2 回退 (155MB)
-│   ├── yolo26s.pt         #   YOLO26 small (20MB)
-│   └── yolo26m.pt         #   YOLO26 medium (43MB)
+├── GREAT_code/                  # GREAT 模型源码 (CVPR 2025)
+│   ├── model/
+│   │   ├── GREAT_CMAFM_V1_reshape.py  # 核心模型
+│   │   ├── MHACoT.py                  # 多头部可供性思维链
+│   │   └── pointnet2_utils.py         # PointNet++ 工具
+│   ├── data_utils/               # PIADv2 数据集
+│   └── config/                   # 训练/评估配置
 │
-├── GREAT_code/            # GREAT 模型源码 (CVPR 2025)
-│   ├── model/GREAT_CMAFM_V1_reshape.py  # 核心模型定义
-│   ├── model/MHACoT.py                  # 多头部可供性思维链
-│   ├── data_utils/                      # PIADv2 数据集加载器
-│   └── config/                          # 训练/评估配置
+├── pretrained/GraspGen-main/     # GraspGen 源代码
+│   ├── grasp_gen/models/         #   模型定义
+│   ├── pointnet2_ops/            #   PointNet2 算子
+│   └── config/grippers/          #   夹爪配置
 │
-├── pretrained/            # 上游预训练模型源码
-│   ├── sam3-main/         #   SAM3 官方代码 (含修复: sam3.train.data stub)
-│   │   └── sam3/assets/   #     bpe_simple_vocab_16e6.txt.gz
-│   └── GraspGen-main/     #   GraspGen 官方代码
+├── pretrained/sam3-main/         # SAM3 源码
 │
-└── scripts/               # 辅助脚本
-    ├── generate_scenes.py                  # 场景生成器
-    ├── generate_great_prompt_with_internvl.py  # InternVL 批量文本生成
-    └── setup_datasets.sh                   # 数据集下载脚本
+├── assets/viz/                   # 可视化示例
+│
+├── scripts/
+│   ├── run_all.sh                # ★ 一键运行全部
+│   ├── run_full_eval.sh          # 一键评估+PDF编译
+│   └── download_*.sh             # 数据下载脚本
+│
+└── data/scenes/                  # 场景配置
+    ├── scene_configs.json
+    └── instructions.json
 ```
 
-## 快速开始 (3步)
+---
+
+## 快速开始
+
+### 1. 环境准备
 
 ```bash
-# 1. 获取代码和权重
-git clone https://github.com/Lu-Xianhui/multimodal_grasp_project
+# 克隆仓库
+git clone https://github.com/Lu-Xianhui/multimodal_grasp_project.git
 cd multimodal_grasp_project
-tar -xzf assets.tar.gz          # 权重→models/  数据集→Data/ + image_text/
 
-# 2. 安装环境
-conda create -n multimodal_grasp python=3.10 -y && conda activate multimodal_grasp
+# 创建 conda 环境
+conda create -n multimodal_grasp python=3.10 -y
+conda activate multimodal_grasp
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
 pip install -r requirements.txt
-pip install pycocotools ftfy iopath
-conda env config vars set HF_ENDPOINT=https://hf-mirror.com  # 国内加速
 
-# 3. 运行
-python demo.py --rgb img.png --depth depth.png --instruction "pick up the mug" \
-  --great_prompt_source internvl --device cuda --run_simulation
-
-# 消融实验
-python evaluate.py --device cuda --num_scenes 50 --output_dir ./eval_A      # 含GREAT
-python evaluate.py --device cuda --num_scenes 50 --skip_affordance --output_dir ./eval_B  # 不含GREAT
+# 编译 PointNet2 算子 (GraspGen 依赖)
+cd pretrained/GraspGen-main/pointnet2_ops && pip install -e . && cd ../../..
 ```
 
-## 消融实验设计
+### 2. 下载模型权重和数据
 
-| 实验组 | 配置 | 目的 |
-|--------|------|------|
-| **A** | YOLO26 + SAM3 + **GREAT** + GraspGen | 验证可供性辅助效果 |
-| **B** | YOLO26 + SAM3 + GraspGen | 端到端基线 |
+```bash
+# 模型权重 (需自行准备, 约20GB)
+#   - pretrained/InternVL3_5-8B/     # InternVL 8B (HuggingFace)
+#   - models/yolo26m.pt              # YOLOv26 (Ultralytics)
+#   - models/sam3.pt                 # SAM3
+#   - models/GREAT.pt                # GREAT 权重
+#   - GraspGenModels/checkpoints/    # GraspGen 权重 (robotiq_2f_140)
+
+# 数据集
+#   - data/ycb_video/                # YCB-Video (92序列, ~55GB)
+#   - data/ycb_object_set/           # YCB Object Set (~2GB)
+# 或运行下载脚本:
+bash scripts/download_ycb.sh
+```
+
+### 3. 运行
+
+```bash
+# 设置环境变量 (可选, 自动检测)
+export PROJECT_ROOT=/path/to/multimodal_grasp_project
+
+# 快速规划评估 (无需 InternVL/GREAT, 14秒)
+python run_quick_planning.py
+
+# 完整评估 (感知+规划+消融)
+SAM3_BACKEND=ultralytics python evaluate_full.py --mode all --frames 150 --per_scene 3
+
+# 一键运行全部管道
+bash scripts/run_all.sh
+```
+
+---
+
+## 评估结果 (v19 基线)
+
+| 指标 | 值 |
+|------|-----|
+| 规划成功率 | **61.9%** (39/63) |
+| 物体数 × 尝试 | 21 × 3 |
+| GraspGen | ✅ 真实推理 |
+| 热力图 | 几何启发式 (无 InternVL/GREAT) |
+
+详见 [`EVALUATION_REPORT.md`](EVALUATION_REPORT.md)。
+
+---
+
+## 技术栈
+
+| 模块 | 模型 | 参数量 |
+|------|------|--------|
+| 物体检测 | YOLOv26m | ~25M |
+| 实例分割 | SAM3 | ~60M |
+| 多模态文本 | InternVL3_5-8B | ~8B |
+| 可供性热力图 | GREAT (CVPR 2025) | ~50M |
+| 抓取规划 | GraspGen (Diffusion) | ~50M |
+
+---
 
 ## 硬件要求
-- GPU: ≥24GB VRAM (推荐 2× RTX 3090)
-- CUDA: 13.0+
-- 磁盘: ≥50GB
 
-## 已知修复
-1. **SAM3 官方后端**: 创建 `sam3.train.data` stub + 安装 pycocotools/ftfy
-2. **bpe_simple_vocab**: 从 OpenAI 下载到 `sam3/assets/`
-3. **HuggingFace**: 使用 `hf-mirror.com` 镜像
+- GPU: ≥24GB VRAM (推荐 2× RTX 3090/4090)
+- 磁盘: ≥100GB (数据集 + 模型权重)
+- Python: 3.10, CUDA 13.0+
+
+---
+
+## 运行命令速查
+
+```bash
+conda activate multimodal_grasp
+
+# 快速基线 (无 InternVL/GREAT)
+python run_quick_planning.py
+
+# 完整评估
+SAM3_BACKEND=ultralytics python evaluate_full.py --mode all
+
+# YCB-Video 管道
+SAM3_BACKEND=ultralytics python run_ycb_video_pipeline.py --frames 50
+
+# Hybrid 管道
+SAM3_BACKEND=ultralytics python run_hybrid_pipeline.py --frames 20
+
+# 可视化
+python viz_results.py --n_samples 10
+python viz_pipeline_integration.py --min_iou 0.3
+
+# COCO→YCB 覆盖率矩阵
+python -c "from data_utils.ycb_class_matcher import create_matcher; create_matcher().print_coverage_matrix()"
+```

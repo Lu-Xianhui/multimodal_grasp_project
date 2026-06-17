@@ -1,7 +1,6 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import os
 from torchvision import models
 from model.pointnet2_utils import PointNetSetAbstractionMsg, PointNetFeaturePropagation
 from einops import rearrange
@@ -9,15 +8,6 @@ from transformers import AutoModel, AutoTokenizer
 import pdb
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-
-def _roberta_source():
-    """Return the RoBERTa source for GREAT text encoders.
-
-    ROBERTA_BASE_DIR lets local/WSL runs load the already-downloaded model from
-    Linux ext4 instead of hitting Hugging Face or reading through /mnt/c.
-    """
-    return os.environ.get("ROBERTA_BASE_DIR") or os.environ.get("GREAT_ROBERTA_DIR") or "roberta-base"
 
 
 class Cross_Attention_Generic(nn.Module):
@@ -287,10 +277,8 @@ class Text_Encoder(nn.Module):
         super().__init__()
         self.emb_dim = emb_dim
 
-        roberta_source = _roberta_source()
-        local_only = os.path.isdir(roberta_source)
-        self.text_encoder = AutoModel.from_pretrained(roberta_source, local_files_only=local_only)
-        self.tokenizer = AutoTokenizer.from_pretrained(roberta_source, local_files_only=local_only)
+        self.text_encoder = AutoModel.from_pretrained('roberta-base')
+        self.tokenizer = AutoTokenizer.from_pretrained('roberta-base')
         self.freeze_text_encoder = freeze_text_encoder
         if freeze_text_encoder:
             for p in self.text_encoder.parameters():
@@ -319,10 +307,8 @@ class Text_Encoder2(nn.Module):
         super().__init__()
         self.emb_dim = emb_dim
 
-        roberta_source = _roberta_source()
-        local_only = os.path.isdir(roberta_source)
-        self.text_encoder = AutoModel.from_pretrained(roberta_source, local_files_only=local_only)
-        self.tokenizer = AutoTokenizer.from_pretrained(roberta_source, local_files_only=local_only)
+        self.text_encoder = AutoModel.from_pretrained('roberta-base')
+        self.tokenizer = AutoTokenizer.from_pretrained('roberta-base')
         self.freeze_text_encoder = freeze_text_encoder
         if freeze_text_encoder:
             for p in self.text_encoder.parameters():
@@ -332,8 +318,8 @@ class Text_Encoder2(nn.Module):
 
     def forward(self, text_queries):
         with torch.inference_mode(mode=self.freeze_text_encoder):
-            tokenized_queries = self.tokenizer(text_queries, padding='longest', max_length=512,
-                                               truncation=True, return_tensors='pt')
+            tokenized_queries = self.tokenizer.batch_encode_plus(text_queries, padding='longest', max_length=512,
+                                                                 truncation=True, return_tensors='pt')
         tokenized_queries = tokenized_queries.to(device)
         outputs = self.text_encoder(**tokenized_queries)
         pooled_output = outputs.pooler_output
