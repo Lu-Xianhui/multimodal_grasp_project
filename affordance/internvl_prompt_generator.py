@@ -7,6 +7,9 @@ The GREAT model consumes two text inputs:
 This module uses an InternVL image-text model to generate those inputs from the
 RGB image, object name, and task instruction, then sanitizes the output so it
 matches GREAT's fixed shape contract.
+
+v3 (2026-06-15): Distinguished "graspable contact parts" from "functional working parts".
+For grasping tasks, highlight the grip/handle area (NOT blades/bits/nozzles).
 """
 
 from __future__ import annotations
@@ -39,9 +42,19 @@ class GreatPrompt:
     source: str
     raw_response: str = ""
     model_path: str = ""
+    object_contact_parts: list[str] | None = None
+    graspable_parts: list[str] | None = None
+    interaction_type: str = ""
+    person_part: str = ""
 
     def to_json(self) -> dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        # Ensure list fields are always valid lists
+        if d.get("object_contact_parts") is None:
+            d["object_contact_parts"] = []
+        if d.get("graspable_parts") is None:
+            d["graspable_parts"] = []
+        return d
 
 
 def _to_pil_image(rgb_img: Any) -> Image.Image:
@@ -151,7 +164,7 @@ def _sanitize_part(text: Any) -> str:
     part = re.sub(r"^(the|a|an)\s+", "", part, flags=re.IGNORECASE)
     part = re.sub(r"\b(of|on|from|with)\s+the\s+.*$", "", part, flags=re.IGNORECASE)
     part = part.strip(" .;")
-    return part or "functional part"
+    return part or "graspable part"
 
 
 def _coerce_three_phrases(value: Any) -> list[str]:
@@ -169,13 +182,15 @@ def _fallback_prompt(instruction_text: str, object_name: str) -> GreatPrompt:
     instruction = (instruction_text or f"interact with the {obj}").replace(",", " ").strip()
     phrases = [
         f"a person performs {instruction} using a hand on the {obj}",
-        f"the hand contacts the functional part of the {obj}",
-        f"the affordance region is the graspable functional part of the {obj}",
+        f"the hand contacts the graspable part designed for holding the {obj}",
+        f"the affordance region is the graspable contact part of the {obj}",
     ]
     return GreatPrompt(
         text_human=[", ".join(phrases)],
-        text_object=[f"the functional part of the {obj} supports hand contact for the requested interaction"],
+        text_object=[f"the graspable part of the {obj} supports hand contact for the requested interaction"],
         source="template_fallback",
+        object_contact_parts=["handle", "grip", "body"],
+        graspable_parts=["handle", "grip", "body"],
     )
 
 
@@ -191,7 +206,13 @@ class InternVLPromptGenerator:
         max_gpu_memory: str | None = None,
     ):
         self.model_path = model_path or os.environ.get("INTERNVL_MODEL_DIR") or "OpenGVLab/InternVL3_5-4B"
-        self.device = "cuda" if device == "cuda" and torch.cuda.is_available() else "cpu"
+        # Support cuda:N device strings for multi-GPU
+        if device.startswith("cuda") and torch.cuda.is_available():
+            self.device = device
+        elif device == "cpu":
+            self.device = "cpu"
+        else:
+            self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.max_tiles = int(os.environ.get("INTERNVL_MAX_TILES", max_tiles))
         self.max_new_tokens = int(os.environ.get("INTERNVL_MAX_NEW_TOKENS", max_new_tokens))
         self.max_gpu_memory = max_gpu_memory or os.environ.get("INTERNVL_MAX_GPU_MEMORY")
@@ -239,6 +260,7 @@ class InternVLPromptGenerator:
         instruction = (instruction_text or f"interact with the {obj}").replace(",", " ").strip()
         return f"""
 You are generating text knowledge for the GREAT affordance grounding model.
+This model will use your output to determine WHERE on a robot should grasp an object.
 
 Image context: an RGB image containing a target object.
 Target object: {obj}
@@ -246,36 +268,65 @@ Task instruction: {instruction}
 
 Return JSON only. Do not include Markdown.
 
-Rules:
-- text_human_phrases must contain exactly 3 natural English phrases.
-- Phrase 1: describe what a person does with the target object.
-- Phrase 2: describe which human body part touches which object part.
-- Phrase 3: describe which object part is the affordance region.
-- Use GREAT-style wording such as "a person grasps ...", "the hand holds ...",
-  and "the graspable part is ...".
-- For pick-up, holding, lifting, carrying, or grasping tasks, prefer the words
-  "grasp", "grasps", and "graspable" when they fit the task.
-- object_contact_parts must contain exactly 3 short physical part names on the target object.
-- Pick parts that a person can physically touch for the task instruction.
-- Use canonical visible object-part nouns, not vague words like object, thing, region, or functional part.
-- interaction_type should be one short verb phrase.
-- person_part should be one body part, usually hand for grasping.
-- text_object must be one GREAT-style English sentence, for example:
-  "cup affords grasping by hand at the handle or rim".
-- Focus on physical contact regions useful for the task, not the whole object.
-- Do not use awkward phrases like "person's hand around seat".
-- Do not use abstract phrases like "the affordance region"; name the physical part.
-- The three text_human_phrases will later be joined with commas, so do not put commas inside each phrase.
+CRITICAL — Distinguish "graspable contact parts" from "functional working parts":
+- For GRASP / PICK-UP / HOLD / CARRY / LIFT tasks:
+  Focus on the PHYSICAL GRASPABLE REGION where a human hand naturally grips.
+  This is NOT the same as the functional working part!
+  Examples:
+    * scissors: graspable = handle/finger loops; functional = blades (DO NOT mention blades!)
+    * knife: graspable = hilt/handle; functional = blade (DO NOT mention blade!)
+    * power drill: graspable = grip/handle; functional = chuck/bit (DO NOT mention bit!)
+    * screwdriver: graspable = handle/grip; functional = tip/shaft
+    * spray bottle: graspable = trigger handle/neck; functional = nozzle
+    * hammer: graspable = handle/grip; functional = head
+    * mug/cup: graspable = handle or body; functional = rim (for drinking)
+    * box/cracker box: graspable = edges or sides; functional = interior/opening
 
-Style examples:
-- Target object: cup; Task instruction: pick up the cup
+Rules:
+- text_human_phrases: exactly 3 natural English phrases.
+- Phrase 1: describe what a person does with the target object (the grasp action).
+- Phrase 2: describe which body part touches which GRASPABLE object part.
+- Phrase 3: describe which object part is the AFFORDANCE REGION for grasping.
+- Use "grasp", "grasps", "graspable" for picking/holding tasks.
+- object_contact_parts: exactly 3 physical part names a person TOUCHES during the task.
+- graspable_parts: exactly 3 physical part names designed for gripping/holding.
+  NEVER include functional working parts (blade, bit, tip, nozzle, head, spout) in graspable_parts!
+- Use canonical visible object-part nouns: handle, grip, hilt, rim, edge, body, side, top, bottom, strap.
+  NEVER use vague words: "object", "thing", "region", "functional part", "affordance part".
+- interaction_type: one short verb phrase.
+- person_part: one body part (usually "hand" for grasping).
+- text_object: one GREAT-style sentence, e.g. "cup affords grasping by hand at the handle or rim".
+  ALWAYS mention the GRASPABLE part, not the functional part.
+- No commas inside individual phrases (they are joined with commas later).
+
+Style examples (all grasping tasks):
+- Object: cup/mug; Task: pick up the cup
   text_human_phrases:
-  ["a person grasps the cup using a hand", "the hand holds the handle or rim of the cup", "the graspable part is the handle or rim of the cup"]
-  text_object: "cup affords grasping by hand at the handle or rim"
-- Target object: bag; Task instruction: carry the bag
+  ["a person grasps the cup using a hand", "the hand holds the handle or body of the cup", "the graspable part is the handle or body of the cup"]
+  object_contact_parts: ["handle", "body", "rim"]
+  graspable_parts: ["handle", "body"]
+  text_object: "cup affords grasping by hand at the handle or body"
+
+- Object: scissors; Task: pick up the scissors
   text_human_phrases:
-  ["a person grasps the bag using a hand", "the hand holds the handle or strap of the bag", "the graspable part is the handle or strap of the bag"]
-  text_object: "bag affords grasping by hand at the handle or strap"
+  ["a person grasps the scissors using a hand", "the hand holds the handle loops of the scissors", "the graspable part is the handle loops of the scissors"]
+  object_contact_parts: ["handle loop", "finger hole", "grip"]
+  graspable_parts: ["handle loop", "finger hole", "grip"]
+  text_object: "scissors afford grasping by hand at the handle loops"
+
+- Object: power drill; Task: pick up the power drill
+  text_human_phrases:
+  ["a person grasps the power drill using a hand", "the hand holds the grip handle of the power drill", "the graspable part is the grip handle of the power drill"]
+  object_contact_parts: ["grip", "handle", "body"]
+  graspable_parts: ["grip", "handle"]
+  text_object: "power drill affords grasping by hand at the grip handle"
+
+- Object: cracker box; Task: pick up the cracker box
+  text_human_phrases:
+  ["a person grasps the cracker box using a hand", "the hand holds the side or top edge of the cracker box", "the graspable part is the side or top edge of the cracker box"]
+  object_contact_parts: ["side", "top edge", "corner"]
+  graspable_parts: ["side", "top edge", "corner"]
+  text_object: "cracker box affords grasping by hand at the side or top edge"
 
 JSON schema:
 {{
@@ -286,7 +337,8 @@ JSON schema:
   ],
   "interaction_type": "verb phrase",
   "person_part": "body part",
-  "object_contact_parts": ["part name", "part name", "part name"],
+  "object_contact_parts": ["contact part", "contact part", "contact part"],
+  "graspable_parts": ["graspable part", "graspable part", "graspable part"],
   "text_object": "object part geometric affordance sentence"
 }}
 """.strip()
@@ -314,9 +366,11 @@ JSON schema:
 
     def parse_response(self, raw_response: str, instruction_text: str, object_name: str) -> GreatPrompt:
         obj = (object_name or "object").strip() or "object"
+        graspable_parts_list: list[str] = []
         try:
             parsed = _extract_json_object(raw_response)
             parts = parsed.get("object_contact_parts") or parsed.get("affordance_parts") or []
+            graspable_parts_list = parsed.get("graspable_parts") or parsed.get("grip_parts") or []
             interaction_type = _sanitize_phrase(parsed.get("interaction_type") or instruction_text)
             person_part = _sanitize_part(parsed.get("person_part") or "hand")
             phrases = _coerce_three_phrases(
@@ -333,12 +387,17 @@ JSON schema:
                 if _sanitize_phrase(line)
             ]
             parts = []
+            graspable_parts_list = []
             interaction_type = _sanitize_phrase(instruction_text)
             person_part = "hand"
             phrases = lines[:3]
             text_object = lines[3] if len(lines) > 3 else ""
 
         parts = [_sanitize_part(p) for p in parts if _sanitize_part(p)]
+        graspable_parts_list = [_sanitize_part(p) for p in graspable_parts_list if _sanitize_part(p)]
+        # If no graspable_parts were provided, derive from object_contact_parts
+        if not graspable_parts_list and parts:
+            graspable_parts_list = parts[:3]
         if len(phrases) >= 3:
             phrases = phrases[:3]
         elif len(parts) >= 3:
@@ -380,4 +439,8 @@ JSON schema:
             text_human=[text_human],
             text_object=[text_object],
             source="internvl",
+            object_contact_parts=parts[:3] if parts else None,
+            graspable_parts=graspable_parts_list[:3] if graspable_parts_list else None,
+            interaction_type=interaction_type,
+            person_part=person_part,
         )

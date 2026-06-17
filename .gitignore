@@ -1,0 +1,15 @@
+*.zip
+*.tar.gz
+*.pth
+*.pt
+*.safetensors
+data/
+pretrained/
+GraspGenModels/
+YCB_Video/
+results/
+assets/videos/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

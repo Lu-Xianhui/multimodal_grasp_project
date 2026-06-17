@@ -1,7 +1,12 @@
+# P0-B: detection.py v3 — YOLO原始COCO名直传，下游由YCBClassMatcher统一映射
 import cv2
 import torch
 from ultralytics import YOLO
 import numpy as np
+
+# ── P0-B: COCO_TO_YCB_HINT 已完全移除 ───────────────────────
+# YOLO 原始 COCO 类别名直接传递给统一的 YCBClassMatcher 处理。
+# 所有中间名映射已统一归入 ycb_class_matcher.UNIFIED_COCO_TO_YCB。
 
 class ObjectDetector:
     """物体检测器，支持 YOLO26（或 YOLOv8）"""
@@ -14,15 +19,27 @@ class ObjectDetector:
         """
         import os
         self.device = device
-        # 优先使用本地 models/ 目录下的权重
-        local_path = os.path.join('multimodal_grasping', 'models', model_name)
-        if os.path.exists(local_path):
-            model_name = local_path
-        elif os.path.exists(os.path.join('models', model_name)):
-            model_name = os.path.join('models', model_name)
+        # 优先使用本地 models/ 目录下的权重 (使用绝对路径防止 cwd 依赖)
+        _here = os.path.dirname(os.path.abspath(__file__))
+        _parent = os.path.dirname(_here)
+        candidates = [
+            os.path.join(_parent, 'models', model_name),
+            os.path.join(_here, 'models', model_name),
+            os.path.join(os.getcwd(), 'models', model_name),
+            os.path.join(os.getcwd(), 'multimodal_grasping', 'models', model_name),
+        ]
+        resolved = None
+        for c in candidates:
+            if os.path.isfile(c):
+                resolved = c
+                break
+        if resolved is not None:
+            model_name = resolved
         self.model = YOLO(model_name)
         self.model.to(device)
         print(f"加载检测模型: {model_name}")
+        # 缓存模型类别名
+        self.class_names = self.model.names if hasattr(self.model, 'names') else {}
     
     def load_image(self, image_path):
         """加载 RGB 图像"""
@@ -30,11 +47,20 @@ class ObjectDetector:
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         return img
     
-    def detect(self, rgb_img, conf_threshold=0.5):
+    def detect(self, rgb_img, conf_threshold=0.25):
         """
         执行物体检测，返回边界框列表。
+
+        YOLO 原始 COCO 类别名直接传递给统一的 YCBClassMatcher 处理，
+        不做任何中间名转换。
+
+        Args:
+            rgb_img: RGB 图像 (H, W, 3)
+            conf_threshold: 置信度阈值（默认 0.25，比原 0.5 更低以提高召回）
+
         Returns:
-            bboxes: list of dict, 每个 dict 包含 'bbox' (xyxy), 'conf', 'cls', 'cls_name'
+            bboxes: list of dict, 每个 dict 包含 'bbox' (xyxy), 'conf', 'cls',
+                    'cls_name', 'raw_coco_name', 'source'
         """
         results = self.model(rgb_img, conf=conf_threshold, device=self.device)
         bboxes = []
@@ -44,14 +70,17 @@ class ObjectDetector:
                 continue
             for box in boxes:
                 xyxy = box.xyxy.cpu().numpy()[0].astype(int)
-                conf = box.conf.cpu().numpy()[0]
+                conf = float(box.conf.cpu().numpy()[0])
                 cls = int(box.cls.cpu().numpy()[0])
-                cls_name = self.model.names[cls] if hasattr(self.model, 'names') else str(cls)
+                raw_name = self.class_names.get(cls, str(cls))
+                cls_name = raw_name  # YOLO原始COCO名, 下游由YCBClassMatcher映射
                 bboxes.append({
                     'bbox': xyxy,
                     'conf': conf,
                     'cls': cls,
-                    'cls_name': cls_name
+                    'cls_name': cls_name,
+                    'raw_coco_name': raw_name,
+                    'source': 'yolo',
                 })
         return bboxes
     
